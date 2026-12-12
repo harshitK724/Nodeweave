@@ -1,0 +1,35 @@
+{
+  "context": {
+    "trigger": { "priority": 3, "tags": ["a", "b"], "url": "https://example.com" },
+    "nodes": {
+      "summarize": { "output": { "text": "This is URGENT and urgent", "score": 0.9 } },
+      "fetch": { "output": { "status": 200, "body": { "items": [{ "id": 7 }] } } }
+    }
+  },
+  "conditions": [
+    { "expr": "nodes.summarize.output.text contains 'urgent'", "expect": true },
+    { "expr": "nodes.fetch.output.status == 200 and trigger.priority > 2", "expect": true },
+    { "expr": "not (trigger.priority >= 3)", "expect": false },
+    { "expr": "'a' in trigger.tags", "expect": true },
+    { "expr": "trigger.priority in [1, 2]", "expect": false },
+    { "expr": "nodes.fetch.output.body.items.0.id == 7", "expect": true },
+    { "expr": "nodes.fetch.output.missing exists", "expect": false },
+    { "expr": "nodes.summarize.output exists or false", "expect": true },
+    { "expr": "true == 1", "expect": false },
+    { "expr": "nodes.summarize.output.score < 1.5", "expect": true },
+    { "expr": "nodes.nope.output.x == 1", "error": "path not found" },
+    { "expr": "trigger.priority > 'x'", "error": "cannot compare" },
+    { "expr": "__import__('os')", "error": "unknown identifier" },
+    { "expr": "trigger.priority >", "error": "unexpected token" },
+    { "expr": "(((((((((((((((((((((((((((((((((true)))))))))))))))))))))))))))))))))", "error": "nested deeper" }
+  ],
+  "templates": [
+    { "input": "{{nodes.fetch.output.status}}", "expect": 200 },
+    { "input": "  {{ nodes.fetch.output.body }} ", "expect": { "items": [{ "id": 7 }] } },
+    { "input": "Status {{nodes.fetch.output.status}} for {{trigger.url}}", "expect": "Status 200 for https://example.com" },
+    { "input": "Items: {{nodes.fetch.output.body.items}}", "expect": "Items: [{\"id\": 7}]" },
+    { "input": { "a": ["{{trigger.priority}}"] }, "expect": { "a": [3] } },
+    { "input": "{{nodes.fetch.output.nope}}", "error": "path not found" },
+    { "input": "{{ os.system }}", "error": "invalid template path" }
+  ]
+}

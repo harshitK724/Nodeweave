@@ -1,0 +1,79 @@
+{
+  "trigger.manual": {
+    "label": "Manual trigger",
+    "inputs": [],
+    "outputs": ["out"],
+    "config": { "type": "object", "properties": {} }
+  },
+  "trigger.webhook": {
+    "label": "Webhook trigger",
+    "inputs": [],
+    "outputs": ["out"],
+    "config": { "type": "object", "properties": {} }
+  },
+  "http.request": {
+    "label": "HTTP request",
+    "inputs": ["in"],
+    "outputs": ["out", "error"],
+    "config": {
+      "type": "object",
+      "required": ["method", "url"],
+      "properties": {
+        "method": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"], "default": "GET" },
+        "url": { "type": "string", "title": "URL (templates allowed)" },
+        "headers": { "type": "object", "additionalProperties": { "type": "string" } },
+        "body": {}
+      }
+    }
+  },
+  "llm.chat": {
+    "label": "LLM chat",
+    "inputs": ["in"],
+    "outputs": ["out", "error"],
+    "config": {
+      "type": "object",
+      "required": ["provider", "model", "prompt"],
+      "properties": {
+        "provider": { "enum": ["anthropic", "openai", "google", "mock"], "default": "mock" },
+        "model": { "type": "string", "default": "mock-1" },
+        "credentialId": { "type": "string" },
+        "system": { "type": "string" },
+        "prompt": { "type": "string", "title": "Prompt (templates allowed)" },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 2, "default": 0.2 },
+        "maxTokens": { "type": "integer", "minimum": 1, "maximum": 8192, "default": 1024 }
+      }
+    }
+  },
+  "transform": {
+    "label": "Transform",
+    "inputs": ["in"],
+    "outputs": ["out"],
+    "config": {
+      "type": "object",
+      "required": ["output"],
+      "properties": {
+        "output": { "title": "Output (JSON; string values may be {{templates}})" }
+      }
+    }
+  },
+  "logic.if": {
+    "label": "If",
+    "inputs": ["in"],
+    "outputs": ["true", "false"],
+    "config": {
+      "type": "object",
+      "required": ["expr"],
+      "properties": { "expr": { "type": "string", "title": "Condition", "maxLength": 1024 } }
+    }
+  },
+  "delay": {
+    "label": "Delay",
+    "inputs": ["in"],
+    "outputs": ["out"],
+    "config": {
+      "type": "object",
+      "required": ["ms"],
+      "properties": { "ms": { "type": "integer", "minimum": 0, "maximum": 3600000 } }
+    }
+  }
+}

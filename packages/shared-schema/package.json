@@ -1,0 +1,11 @@
+{
+  "name": "@nodeweave/shared-schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./node-types.json": "./schemas/node-types.json",
+    "./workflow.schema.json": "./schemas/workflow.schema.json",
+    "./vectors/expressions.json": "./vectors/expressions.json"
+  }
+}

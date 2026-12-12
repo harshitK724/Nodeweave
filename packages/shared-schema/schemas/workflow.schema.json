@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nodeweave.dev/schemas/workflow.json",
+  "title": "WorkflowDefinition",
+  "type": "object",
+  "required": ["schemaVersion", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "nodes": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "config"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,63}$" },
+          "type": { "type": "string" },
+          "config": { "type": "object" },
+          "retry": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "max": { "type": "integer", "minimum": 0, "maximum": 10 },
+              "backoff": { "enum": ["fixed", "exponential"] },
+              "baseMs": { "type": "integer", "minimum": 50, "maximum": 60000 }
+            }
+          },
+          "timeoutMs": { "type": "integer", "minimum": 100, "maximum": 600000 },
+          "onError": { "enum": ["fail", "continue", "errorPort"] },
+          "position": {
+            "type": "object",
+            "properties": { "x": { "type": "number" }, "y": { "type": "number" } }
+          }
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string" },
+          "fromPort": { "type": "string", "default": "out" },
+          "to": { "type": "string" },
+          "toPort": { "type": "string", "default": "in" }
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "maxConcurrency": { "type": "integer", "minimum": 1, "maximum": 32 },
+        "runTimeoutMs": { "type": "integer", "minimum": 1000 }
+      }
+    }
+  }
+}

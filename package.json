@@ -1,24 +1,17 @@
 {
   "name": "nodeweave",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devEngines": {
-    "packageManager": {
-      "name": "pnpm",
-      "version": "12.25.1",
-      "onFail": "download"
-    }
-  },
+  "private": true,
   "packageManager": "pnpm@12.25.1",
-  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:isolation": "node --test infra/tests/isolation.test.mjs"
+  },
   "devDependencies": {
-    "turbo": "^2.11.13"
+    "turbo": "^2.1.0",
+    "typescript": "^5.6.0"
   }
 }
